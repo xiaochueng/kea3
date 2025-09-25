@@ -1,0 +1,10 @@
+{
+  "package_name": "my.com.tngdigital.ewallet.uat",
+  "device_serial": "10AE65042G000QS",
+  "running_minutes": 1,
+  "max_steps": 1000,
+  "throttle_ms": 100,
+  "debug_mode": false,
+  "driver_name": "d",
+  "agent_type": "u2"
+}

@@ -2,14 +2,11 @@ import unittest
 import uiautomator2 as u2
 
 from time import sleep
-from kea2 import precondition, prob, KeaTestRunner, Options
+from kea2 import precondition, prob, KeaTestRunner, Options, max_tries
 from kea2.u2Driver import U2Driver
 
 
 class Ewallet_Case(unittest.TestCase):
-
-    # def setUp(self):
-    #     self.d = u2.connect()
 
     @prob(0.7)  # The probability of executing the function when precondition is satisfied.
     @precondition(
@@ -25,7 +22,7 @@ class Ewallet_Case(unittest.TestCase):
         self.d.swipe(100, 500, 100, 200)
         self.d.xpath('//*[@text="Bills"]').click()
         sleep(0.5)
-        # 等待元素出现
+        assert self.d(text="JomPAY").exists
 
     @prob(0.7)
     @precondition(
@@ -79,7 +76,6 @@ class Ewallet_Case(unittest.TestCase):
     def test_iv_back(self):
         sleep(0.5)
         self.d.xpath('//*[@resource-id="my.com.tngdigital.ewallet.uat:id/iv_back"]').click()
-
 
 import os
 import json
